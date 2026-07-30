@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Переделкино — товары для дома и ремонта</title>
+    <style>
+        :root {
+            --green: #4A7C59;
+            --green-dark: #3D6B4A;
+            --green-light: #E8F0EB;
+            --white: #fff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --red: #DC3545;
+            --red-light: #f8d7da;
+            --yellow: #ffc107;
+            --yellow-light: #fff3cd;
+            --blue: #0d6efd;
+            --blue-light: #cfe2ff;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --transition: all 0.2s ease;
+            --max-width: 1280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: var(--green);
+            color: var(--white);
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+        .header-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            height: 64px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            color: var(--white);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        .search-wrapper {
+            flex: 1;
+            max-width: 520px;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            padding: 10px 44px 10px 16px;
+            border-radius: 24px;
+            border: 2px solid transparent;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+            background: rgba(255,255,255,0.15);
+            color: var(--white);
+        }
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        .search-input:focus {
+            background: var(--white);
+            color: var(--gray-800);
+            border-color: var(--green-dark);
+        }
+        .search-input:focus::placeholder {
+            color: var(--gray-400);
+        }
+        .search-btn {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.8);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 6px 10px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        .search-input:focus + .search-btn,
+        .search-btn:hover {
+            color: var(--green-dark);
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-left: auto;
+        }
+        .header-btn {
+            background: rgba(255,255,255,0.15);
+            color: var(--white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            white-space: nowrap;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .header-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+        .cart-badge {
+            background: var(--white);
+            color: var(--green);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        /* Main Layout */
+        .main-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 24px;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Tabs */
+        .tab-nav {
+            display: flex;
+            gap: 4px;
+            background: var(--gray-100);
+            border-radius: var(--radius);
+            padding: 4px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .tab-btn.active {
+            background: var(--white);
+            color: var(--green);
+            box-shadow: var(--shadow);
+            font-weight: 600;
+        }
+        .tab-btn:hover:not(.active) {
+            color: var(--gray-800);
+            background: var(--gray-200);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Catalog */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .category-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: var(--shadow);
+        }
+        .category-card:hover {
+            border-color: var(--green);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        .category-card .cat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+        .category-card .cat-name {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+        .filters-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .filter-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+        .filter-input {
+            padding: 8px 12px;
+            border: 1px solid var(--gray-300);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            width: 100px;
+            outline: none;
+            transition: var(--transition);
+        }
+        .filter-input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(74,124,89,0.1);
+        }
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid var(--gray-300);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+            background: var(--white);
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        .product-image {
+            height: 200px;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        .product-info {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+        .product-sku {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+        }
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-top: auto;
+        }
+        .product-stock {
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            width: fit-content;
+        }
+        .stock-in {
+            color: #198754;
+            background: #d1fae5;
+        }
+        .stock-out {
+            color: var(--red);
+            background: var(--red-light);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--green);
+            color: var(--white);
+        }
+        .btn-primary:hover {
+            background: var(--green-dark);
+        }
+        .btn-outline {
+            background: var(--white);
+            color: var(--green);
+            border: 2px solid var(--green);
+        }
+        .btn-outline:hover {
+            background: var(--green-light);
+        }
+        .btn-danger {
+            background: var(--red);
+            color: var(--white);
+        }
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+        .btn-xs {
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            border-radius: 50%;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Cart */
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 24px;
+        }
+        @media (max-width: 768px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .cart-item {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 16px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: var(--gray-100);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        .cart-item-info {
+            flex: 1;
+        }
+        .cart-item-name {
+            font-weight: 600;
+        }
+        .cart-item-price {
+            color: var(--green-dark);
+            font-weight: 700;
+        }
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid var(--gray-300);
+            border-radius: 6px;
+            padding: 4px;
+            font-size: 0.9rem;
+        }
+        .cart-summary {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+        .cart-summary h3 {
+            margin-bottom: 16px;
+            color: var(--gray-800);
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .summary-row.total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-top: 2px solid var(--gray-200);
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        .promo-block {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .promo-block input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--gray-300);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        .promo-msg {
+            font-size: 0.8rem;
+            margin-top: 4px;
+        }
+        .promo-msg.success {
+            color: #198754;
+        }
+        .promo-msg.error {
+            color: var(--red);
+        }
+
+        /* Checkout */
+        .checkout-steps {
+            display: flex;
+            gap: 0;
+            margin-bottom: 24px;
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .checkout-step {
+            flex: 1;
+            text-align: center;
+            padding: 14px;
+            font-weight: 500;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+        .checkout-step.active {
+            color: var(--green);
+            border-bottom-color: var(--green);
+            font-weight: 600;
+        }
+        .checkout-step.completed {
+            color: #198754;
+            border-bottom-color: #198754;
+        }
+        .checkout-form {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(74,124,89,0.1);
+        }
+        .security-badges {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin: 12px 0;
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+        .security-badges span {
+            background: var(--green-light);
+            padding: 4px 10px;
+            border-radius: 12px;
+            color: var(--green-dark);
+            font-weight: 500;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        /* LK */
+        .lk-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 24px;
+        }
+        @media (max-width: 768px) {
+            .lk-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        .lk-sidebar {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+        .lk-sidebar a {
+            display: block;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            color: var(--gray-700);
+            text-decoration: none;
+            margin-bottom: 4px;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        .lk-sidebar a.active,
+        .lk-sidebar a:hover {
+            background: var(--green-light);
+            color: var(--green-dark);
+        }
+        .lk-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        .order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .order-card {
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .status-new { background: var(--blue-light); color: #084298; }
+        .status-confirmed { background: #e0f2fe; color: #075985; }
+        .status-assembled { background: var(--yellow-light); color: #946c00; }
+        .status-delivery { background: #e0e7ff; color: #3730a3; }
+        .status-done { background: #d1fae5; color: #065f46; }
+        .status-canceled { background: var(--red-light); color: #991b1b; }
+
+        /* Admin */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .admin-table th,
+        .admin-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--gray-200);
+            text-align: left;
+        }
+        .admin-table th {
+            background: var(--gray-100);
+            font-weight: 600;
+        }
+        .sla-warning {
+            background: #fff3cd !important;
+        }
+        .sla-danger {
+            background: #f8d7da !important;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--gray-800);
+            color: var(--white);
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            z-index: 200;
+            animation: slideIn 0.3s ease;
+            font-size: 0.9rem;
+            max-width: 360px;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .toast.success { background: #198754; }
+        .toast.info { background: #0d6efd; }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray-500);
+        }
+        .highlight {
+            animation: highlightPulse 0.6s ease;
+        }
+        @keyframes highlightPulse {
+            0% { background: var(--yellow-light); }
+            100% { background: transparent; }
+        }
+
+        .delivery-msg {
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        .delivery-ok {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .delivery-no {
+            background: var(--red-light);
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="header-inner">
+        <a href="#" class="logo" onclick="showTab('catalog')">
+            <span class="logo-icon">🏠</span> Переделкино
+        </a>
+        <div class="search-wrapper">
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск по названию товара..." oninput="searchProducts()">
+            <button class="search-btn" onclick="searchProducts()">🔍</button>
+        </div>
+        <div class="header-actions">
+            <button class="header-btn" onclick="showTab('lk')" id="lkBtn">👤 <span id="lkLabel">Личный кабинет</span></button>
+            <button class="header-btn" onclick="showTab('cart')">🛒 Корзина <span class="cart-badge" id="cartCount">2</span></button>
+        </div>
+    </div>
+</header>
+
+<!-- Main -->
+<main class="main-container">
+
+    <!-- Tab Navigation -->
+    <div class="tab-nav">
+        <button class="tab-btn active" onclick="showTab('catalog')">🏪 Каталог</button>
+        <button class="tab-btn" onclick="showTab('cart')">🛒 Корзина</button>
+        <button class="tab-btn" onclick="showTab('checkout')">📋 Оформление</button>
+        <button class="tab-btn" onclick="showTab('lk')">👤 Личный кабинет</button>
+        <button class="tab-btn" onclick="showTab('admin')" id="adminTabBtn">⚙️ Админ-панель</button>
+    </div>
+
+    <!-- Catalog Tab -->
+    <div class="tab-content active" id="tab-catalog">
+        <h2 style="margin-bottom:16px;">Каталог товаров</h2>
+        <div class="categories-grid" id="categoriesGrid"></div>
+        <div class="filters-bar" id="filtersBar" style="display:none;">
+            <span class="filter-label">Фильтры:</span>
+            <select class="filter-select" id="filterCategory" onchange="applyFilters()">
+                <option value="">Все категории</option>
+            </select>
+            <span class="filter-label">Цена от:</span>
+            <input type="number" class="filter-input" id="filterPriceFrom" placeholder="0" oninput="applyFilters()">
+            <span class="filter-label">до:</span>
+            <input type="number" class="filter-input" id="filterPriceTo" placeholder="50000" oninput="applyFilters()">
+            <button class="btn btn-outline btn-sm" onclick="resetFilters()">Сбросить</button>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="empty-state" id="emptySearch" style="display:none;">Товары не найдены. Попробуйте изменить параметры поиска.</div>
+    </div>
+
+    <!-- Cart Tab -->
+    <div class="tab-content" id="tab-cart">
+        <h2 style="margin-bottom:16px;">Корзина</h2>
+        <div class="cart-layout">
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-summary" id="cartSummary"></div>
+        </div>
+        <div class="empty-state" id="emptyCart" style="display:none;">Корзина пуста. <a href="#" onclick="showTab('catalog')" style="color:var(--green);">Перейти в каталог</a></div>
+    </div>
+
+    <!-- Checkout Tab -->
+    <div class="tab-content" id="tab-checkout">
+        <h2 style="margin-bottom:16px;">Оформление заказа</h2>
+        <div class="checkout-steps" id="checkoutSteps">
+            <div class="checkout-step active" data-step="1">1. Контакты</div>
+            <div class="checkout-step" data-step="2">2. Доставка</div>
+            <div class="checkout-step" data-step="3">3. Оплата</div>
+        </div>
+        <div class="checkout-form" id="checkoutForm"></div>
+    </div>
+
+    <!-- LK Tab -->
+    <div class="tab-content" id="tab-lk">
+        <h2 style="margin-bottom:16px;">Личный кабинет</h2>
+        <div class="lk-layout">
+            <div class="lk-sidebar">
+                <a href="#" class="active" onclick="switchLkSection('orders')">📦 Мои заказы</a>
+                <a href="#" onclick="switchLkSection('profile')">👤 Профиль</a>
+                <a href="#" onclick="switchLkSection('bonus')">🎁 Бонусы</a>
+            </div>
+            <div class="lk-content" id="lkContent"></div>
+        </div>
+    </div>
+
+    <!-- Admin Tab -->
+    <div class="tab-content" id="tab-admin">
+        <h2 style="margin-bottom:16px;">Управление заказами</h2>
+        <p style="color:var(--gray-500);margin-bottom:12px;">Раздел доступен только администраторам и управляющим магазином.</p>
+        <div id="adminOrders"></div>
+    </div>
+
+</main>
+
+<!-- Toast container -->
+<div id="toastContainer"></div>
+
+<script>
+// ==================== DATA ====================
+const products = [
+    { id: 5001, sku: 'ECL-001', name: 'Диван ECLECTIC-1', price: 17000, category: 'Мягкая мебель', stock: 11, icon: '🛋️' },
+    { id: 5002, sku: 'IND-002', name: 'Кровать INDUSTRIAL-1', price: 37000, category: 'Спальня', stock: 5, icon: '🛏️' },
+    { id: 5003, sku: 'ABL-003', name: 'Шкаф Абель', price: 359000, category: 'Спальня', stock: 0, icon: '🗄️' },
+    { id: 5004, sku: 'LMP-004', name: 'Люстра LUCE-1', price: 8500, category: 'Освещение', stock: 23, icon: '💡' },
+    { id: 5005, sku: 'DEC-005', name: 'Зеркало настенное', price: 3200, category: 'Декор', stock: 14, icon: '🪞' },
+    { id: 9001, sku: 'SRV-ASSEMBLE', name: 'Сборка мебели', price: 2000, category: 'Услуги', stock: 999, icon: '🔧', isService: true },
+    { id: 9002, sku: 'SRV-LIFT', name: 'Подъём на этаж', price: 1500, category: 'Услуги', stock: 999, icon: '🛗', isService: true },
+];
+
+const categories = ['Все', 'Мягкая мебель', 'Спальня', 'Освещение', 'Декор', 'Услуги'];
+
+const promoCode = { code: 'FIRST', discount: 10, validFrom: '2026-07-01', validUntil: '2026-12-31', maxActivations: 1000, currentActivations: 67, active: true, usedByCurrentUser: false };
+
+let cart = [
+    { productId: 5001, quantity: 1 },
+    { productId: 9001, quantity: 1, isService: true, linkedToProductId: 5001 }
+];
+
+let orderData = {
+    orderNumber: 'ORD-20260728-1147',
+    status: 'ДОСТАВЛЯЕТСЯ', // NEW -> CONFIRMED -> ASSEMBLED -> IN_DELIVERY -> DELIVERED
+    customer: { name: 'Иванов Иван Петрович', phone: '+7 (916) 736-31-14', phoneConfirmed: true, email: 'ivanov@mail.ru', bonusBalance: 540 },
+    deliveryAddress: { city: 'Новосибирск', street: 'Ленина', house: '23', apartment: '5' },
+    deliveryType: 'КУРЬЕР',
+    deliveryDate: '2026-07-30',
+    deliveryTimeFrom: '10:00',
+    deliveryTimeTo: '14:00',
+    trackingNumber: 'TRK-78901',
+    paymentMethod: 'БАНКОВСКАЯ_КАРТА',
+    paymentStatus: 'ОПЛАЧЕНО',
+    transactionId: 'TXN-987654',
+    subtotal: 19000,
+    discountAmount: 1900,
+    total: 17100,
+    bonusEarned: 855,
+    promoApplied: true,
+    notificationSmsSent: true
+};
+
+let currentStep = 1;
+let checkoutData = {
+    name: 'Иванов Иван Петрович',
+    phone: '+7 (916) 736-31-14',
+    phoneConfirmed: true,
+    city: 'Новосибирск',
+    street: 'Ленина',
+    house: '23',
+    apartment: '5',
+    deliveryType: 'КУРЬЕР',
+    paymentMethod: 'БАНКОВСКАЯ_КАРТА'
+};
+
+// ==================== FUNCTIONS ====================
+function getProduct(id) { return products.find(p => p.id === id); }
+
+function getCartTotal() {
+    let subtotal = 0;
+    cart.forEach(item => {
+        const p = getProduct(item.productId);
+        if (p) subtotal += p.price * item.quantity;
+    });
+    const discount = promoCode.usedByCurrentUser ? Math.round(subtotal * promoCode.discount / 100) : 0;
+    return { subtotal, discount, total: subtotal - discount };
+}
+
+function showToast(msg, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = msg;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+function showTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    const tabEl = document.getElementById('tab-' + tabName);
+    if (tabEl) tabEl.classList.add('active');
+    const btnEl = document.querySelector(`.tab-btn[onclick="showTab('${tabName}')"]`);
+    if (btnEl) btnEl.classList.add('active');
+    if (tabName === 'catalog') renderCatalog();
+    if (tabName === 'cart') renderCart();
+    if (tabName === 'checkout') renderCheckout();
+    if (tabName === 'lk') renderLk('orders');
+    if (tabName === 'admin') renderAdmin();
+    updateCartCount();
+}
+
+function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById('cartCount').textContent = count;
+}
+
+// ==================== CATALOG ====================
+function renderCatalog(category = null) {
+    document.getElementById('filtersBar').style.display = 'flex';
+    const filterCat = document.getElementById('filterCategory');
+    filterCat.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+    if (category) filterCat.value = category;
+    renderProducts();
+}
+
+function renderProducts(filteredProducts = null) {
+    const grid = document.getElementById('productsGrid');
+    const empty = document.getElementById('emptySearch');
+    const list = filteredProducts || products;
+    if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+    }
+    empty.style.display = 'none';
+    grid.innerHTML = list.map(p => `
+        <div class="product-card">
+            <div class="product-image">${p.icon}</div>
+            <div class="product-info">
+                <div class="product-name">${p.name}</div>
+                <div class="product-sku">Артикул: ${p.sku}</div>
+                <div class="product-price">${p.price.toLocaleString('ru-RU')} ₽</div>
+                <span class="product-stock ${p.stock > 0 ? 'stock-in' : 'stock-out'}">
+                    ${p.stock > 0 ? `В наличии (${p.stock} шт.)` : 'Нет в наличии'}
+                </span>
+                <button class="btn btn-primary" style="margin-top:8px;"
+                    ${p.stock === 0 ? 'disabled' : ''}
+                    onclick="addToCart(${p.id})">
+                    ${p.stock === 0 ? 'Нет в наличии' : '🛒 В корзину'}
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function searchProducts() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    if (!query) { renderProducts(); return; }
+    const filtered = products.filter(p => p.name.toLowerCase().includes(query));
+    renderProducts(filtered);
+    if (filtered.length === 0) {
+        document.getElementById('emptySearch').style.display = 'block';
+        document.getElementById('productsGrid').innerHTML = '';
+    }
+}
+
+function applyFilters() {
+    const cat = document.getElementById('filterCategory').value;
+    const from = parseFloat(document.getElementById('filterPriceFrom').value) || 0;
+    const to = parseFloat(document.getElementById('filterPriceTo').value) || Infinity;
+    let filtered = products.filter(p => {
+        if (cat && cat !== 'Все' && p.category !== cat) return false;
+        if (p.price < from || p.price > to) return false;
+        return true;
+    });
+    renderProducts(filtered);
+}
+
+function resetFilters() {
+    document.getElementById('filterCategory').value = '';
+    document.getElementById('filterPriceFrom').value = '';
+    document.getElementById('filterPriceTo').value = '';
+    document.getElementById('searchInput').value = '';
+    renderProducts();
+}
+
+function addToCart(productId) {
+    const existing = cart.find(i => i.productId === productId && !i.isService);
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({ productId, quantity: 1 });
+    }
+    updateCartCount();
+    showToast('Товар добавлен в корзину', 'success');
+}
+
+// ==================== CART ====================
+function renderCart() {
+    const itemsEl = document.getElementById('cartItems');
+    const summaryEl = document.getElementById('cartSummary');
+    const emptyEl = document.getElementById('emptyCart');
+    if (cart.length === 0) {
+        itemsEl.innerHTML = '';
+        summaryEl.innerHTML = '';
+        emptyEl.style.display = 'block';
+        return;
+    }
+    emptyEl.style.display = 'none';
+    const { subtotal, discount, total } = getCartTotal();
+    itemsEl.innerHTML = cart.map((item, idx) => {
+        const p = getProduct(item.productId);
+        if (!p) return '';
+        return `
+        <div class="cart-item">
+            <div class="cart-item-image">${p.icon}</div>
+            <div class="cart-item-info">
+                <div class="cart-item-name">${p.name} ${item.isService ? '(услуга)' : ''}</div>
+                <div class="cart-item-price">${p.price.toLocaleString('ru-RU')} ₽</div>
+            </div>
+            <div class="cart-item-actions">
+                <button class="btn btn-outline btn-xs" onclick="changeQty(${idx}, -1)">−</button>
+                <input type="number" class="qty-input" value="${item.quantity}" min="1" onchange="setQty(${idx}, this.value)">
+                <button class="btn btn-outline btn-xs" onclick="changeQty(${idx}, 1)">+</button>
+                <button class="btn btn-danger btn-xs" onclick="removeFromCart(${idx})">✕</button>
+            </div>
+        </div>`;
+    }).join('');
+    summaryEl.innerHTML = `
+        <h3>Итого</h3>
+        <div class="summary-row"><span>Сумма:</span><span>${subtotal.toLocaleString('ru-RU')} ₽</span></div>
+        ${discount > 0 ? `<div class="summary-row" style="color:#198754;"><span>Скидка (${promoCode.code} -${promoCode.discount}%):</span><span>−${discount.toLocaleString('ru-RU')} ₽</span></div>` : ''}
+        <div class="promo-block">
+            <input type="text" id="promoInput" placeholder="Промокод">
+            <button class="btn btn-outline btn-sm" onclick="applyPromo()">Применить</button>
+        </div>
+        <div class="promo-msg" id="promoMsg"></div>
+        <div class="summary-row total"><span>Итого к оплате:</span><span id="cartTotal">${total.toLocaleString('ru-RU')} ₽</span></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="showTab('checkout')">Оформить заказ</button>
+    `;
+}
+
+function changeQty(idx, delta) {
+    cart[idx].quantity = Math.max(1, cart[idx].quantity + delta);
+    renderCart();
+    updateCartCount();
+}
+
+function setQty(idx, val) {
+    cart[idx].quantity = Math.max(1, parseInt(val) || 1);
+    renderCart();
+    updateCartCount();
+}
+
+function removeFromCart(idx) {
+    cart.splice(idx, 1);
+    renderCart();
+    updateCartCount();
+}
+
+function applyPromo() {
+    const input = document.getElementById('promoInput');
+    const msgEl = document.getElementById('promoMsg');
+    const code = input.value.trim().toUpperCase();
+    if (code === promoCode.code) {
+        if (promoCode.usedByCurrentUser) {
+            msgEl.className = 'promo-msg error';
+            msgEl.textContent = 'Вы уже использовали этот промокод.';
+        } else if (!promoCode.active) {
+            msgEl.className = 'promo-msg error';
+            msgEl.textContent = 'Промокод недействителен.';
+        } else {
+            promoCode.usedByCurrentUser = true;
+            msgEl.className = 'promo-msg success';
+            msgEl.textContent = `Промокод ${code} применён! Скидка ${promoCode.discount}%`;
+            renderCart();
+            showToast(`Промокод ${code} на скидку ${promoCode.discount}% применён`, 'success');
+        }
+    } else if (code) {
+        msgEl.className = 'promo-msg error';
+        msgEl.textContent = 'Промокод не найден или срок действия истёк.';
+    }
+}
+
+// ==================== CHECKOUT ====================
+function renderCheckout() {
+    renderCheckoutStep(currentStep);
+    updateCheckoutStepsUI();
+}
+
+function updateCheckoutStepsUI() {
+    document.querySelectorAll('#checkoutSteps .checkout-step').forEach(el => {
+        const step = parseInt(el.dataset.step);
+        el.classList.remove('active', 'completed');
+        if (step === currentStep) el.classList.add('active');
+        if (step < currentStep) el.classList.add('completed');
+    });
+}
+
+function renderCheckoutStep(step) {
+    const form = document.getElementById('checkoutForm');
+    switch(step) {
+        case 1: renderStepContacts(form); break;
+        case 2: renderStepDelivery(form); break;
+        case 3: renderStepPayment(form); break;
+    }
+    updateCheckoutStepsUI();
+}
+
+function renderStepContacts(form) {
+    form.innerHTML = `
+        <h3>Контактные данные</h3>
+        <div class="form-group">
+            <label>ФИО</label>
+            <input type="text" id="checkoutName" value="${checkoutData.name}">
+        </div>
+        <div class="form-group">
+            <label>Телефон</label>
+            <input type="tel" id="checkoutPhone" value="${checkoutData.phone}" placeholder="+7 ХХХ ХХХ-ХХ-ХХ">
+        </div>
+        ${!checkoutData.phoneConfirmed ? `<button class="btn btn-outline btn-sm" onclick="confirmPhone()">Подтвердить телефон (SMS)</button>` : '<span style="color:#198754;">✅ Телефон подтверждён</span>'}
+        <div class="btn-group">
+            <button class="btn btn-outline" disabled>← Назад</button>
+            <button class="btn btn-primary" onclick="goToStep(2)">Далее →</button>
+        </div>
+    `;
+}
+
+function confirmPhone() {
+    checkoutData.phoneConfirmed = true;
+    showToast('SMS с кодом отправлено. Номер подтверждён.', 'success');
+    renderCheckoutStep(1);
+}
+
+function renderStepDelivery(form) {
+    const { subtotal } = getCartTotal();
+    const deliveryAvailable = subtotal >= 1000;
+    form.innerHTML = `
+        <h3>Адрес доставки</h3>
+        <div class="form-group">
+            <label>Город</label>
+            <input type="text" id="checkoutCity" value="${checkoutData.city}">
+        </div>
+        <div class="form-group">
+            <label>Улица</label>
+            <input type="text" id="checkoutStreet" value="${checkoutData.street}">
+        </div>
+        <div class="form-group">
+            <label>Дом</label>
+            <input type="text" id="checkoutHouse" value="${checkoutData.house}">
+        </div>
+        <div class="form-group">
+            <label>Квартира</label>
+            <input type="text" id="checkoutApartment" value="${checkoutData.apartment}">
+        </div>
+        <div class="form-group">
+            <label>Тип доставки</label>
+            <select id="checkoutDeliveryType">
+                <option value="КУРЬЕР" ${checkoutData.deliveryType === 'КУРЬЕР' ? 'selected' : ''}>Курьер</option>
+                <option value="САМОВЫВОЗ" ${checkoutData.deliveryType === 'САМОВЫВОЗ' ? 'selected' : ''}>Самовывоз</option>
+            </select>
+        </div>
+        <div class="delivery-msg ${deliveryAvailable ? 'delivery-ok' : 'delivery-no'}">
+            ${deliveryAvailable ? '✅ Сумма заказа достаточна — доставка доступна.' : '⚠️ Доставка недоступна при сумме менее 1 000 ₽. Возможен самовывоз или доберите товары.'}
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-outline" onclick="goToStep(1)">← Назад</button>
+            <button class="btn btn-primary" onclick="goToStep(3)">Далее →</button>
+        </div>
+    `;
+}
+
+function renderStepPayment(form) {
+    const { total } = getCartTotal();
+    form.innerHTML = `
+        <h3>Способ оплаты</h3>
+        <p><strong>Итого к оплате:</strong> ${total.toLocaleString('ru-RU')} ₽</p>
+        <div class="form-group">
+            <select id="checkoutPaymentMethod">
+                <option value="НАЛИЧНЫЕ">Наличные при получении</option>
+                <option value="БАНКОВСКАЯ_КАРТА" selected>Банковская карта онлайн</option>
+                <option value="СБП">СБП (QR-код)</option>
+                <option value="СЧЁТ_ДЛЯ_ЮРЛИЦА">Счёт для юрлица</option>
+            </select>
+        </div>
+        <div class="security-badges">
+            🔒 <span>SSL 256-bit</span> <span>PCI DSS</span> <span>3D Secure</span>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-outline" onclick="goToStep(2)">← Назад</button>
+            <button class="btn btn-primary" onclick="placeOrder()">Подтвердить заказ</button>
+        </div>
+    `;
+}
+
+function goToStep(step) {
+    // Save data
+    if (currentStep === 1) {
+        checkoutData.name = document.getElementById('checkoutName')?.value || checkoutData.name;
+        checkoutData.phone = document.getElementById('checkoutPhone')?.value || checkoutData.phone;
+    }
+    if (currentStep === 2) {
+        checkoutData.city = document.getElementById('checkoutCity')?.value || checkoutData.city;
+        checkoutData.street = document.getElementById('checkoutStreet')?.value || checkoutData.street;
+        checkoutData.house = document.getElementById('checkoutHouse')?.value || checkoutData.house;
+        checkoutData.apartment = document.getElementById('checkoutApartment')?.value || checkoutData.apartment;
+        checkoutData.deliveryType = document.getElementById('checkoutDeliveryType')?.value || checkoutData.deliveryType;
+    }
+    currentStep = step;
+    renderCheckoutStep(step);
+}
+
+function placeOrder() {
+    checkoutData.paymentMethod = document.getElementById('checkoutPaymentMethod')?.value || 'БАНКОВСКАЯ_КАРТА';
+    orderData.status = 'НОВЫЙ';
+    orderData.paymentStatus = 'ОПЛАЧЕНО';
+    orderData.orderNumber = 'ORD-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(Math.random()*9000+1000);
+    cart = [];
+    updateCartCount();
+    showToast(`Заказ ${orderData.orderNumber} оформлен! На Email отправлено подтверждение.`, 'success');
+    renderCheckoutStep(3);
+    document.getElementById('checkoutForm').innerHTML = `
+        <div style="text-align:center;padding:40px;">
+            <h3>✅ Заказ оформлен!</h3>
+            <p>Номер заказа: <strong>${orderData.orderNumber}</strong></p>
+            <p>На вашу почту отправлено письмо с подтверждением.</p>
+            <button class="btn btn-primary" onclick="showTab('lk')">Перейти в личный кабинет</button>
+        </div>
+    `;
+    currentStep = 1;
+    updateCheckoutStepsUI();
+}
+
+// ==================== LK ====================
+function renderLk(section) {
+    switchLkSection(section);
+}
+
+function switchLkSection(section) {
+    const content = document.getElementById('lkContent');
+    document.querySelectorAll('.lk-sidebar a').forEach(a => a.classList.remove('active'));
+    const link = document.querySelector(`.lk-sidebar a[onclick="switchLkSection('${section}')"]`);
+    if (link) link.classList.add('active');
+    switch(section) {
+        case 'orders': renderLkOrders(content); break;
+        case 'profile': renderLkProfile(content); break;
+        case 'bonus': renderLkBonus(content); break;
+    }
+}
+
+function renderLkOrders(content) {
+    const statusLabels = {
+        'НОВЫЙ': 'Новый',
+        'ПОДТВЕРЖДЁН': 'Подтверждён',
+        'СОБРАН': 'Собран',
+        'ДОСТАВЛЯЕТСЯ': 'Доставляется',
+        'ВЫПОЛНЕН': 'Выполнен',
+        'ОТМЕНЁН': 'Отменён'
+    };
+    const statusClass = {
+        'НОВЫЙ': 'status-new',
+        'ПОДТВЕРЖДЁН': 'status-confirmed',
+        'СОБРАН': 'status-assembled',
+        'ДОСТАВЛЯЕТСЯ': 'status-delivery',
+        'ВЫПОЛНЕН': 'status-done',
+        'ОТМЕНЁН': 'status-canceled'
+    };
+    const canEdit = orderData.status === 'ПОДТВЕРЖДЁН' || orderData.status === 'НОВЫЙ';
+    const canCancel = orderData.status === 'ПОДТВЕРЖДЁН' || orderData.status === 'НОВЫЙ';
+    content.innerHTML = `
+        <h3>Мои заказы</h3>
+        <div class="order-list">
+            <div class="order-card">
+                <div>
+                    <strong>Заказ №${orderData.orderNumber}</strong>
+                    <div style="font-size:0.85rem;color:var(--gray-500);">от 28.07.2026</div>
+                    <div>Состав: Диван ECLECTIC-1, Сборка мебели</div>
+                    <div style="font-weight:700;">${orderData.total.toLocaleString('ru-RU')} ₽</div>
+                </div>
+                <div style="text-align:right;">
+                    <span class="status-badge ${statusClass[orderData.status]}">${statusLabels[orderData.status]}</span>
+                    <div style="margin-top:8px;">
+                        ${canEdit ? '<button class="btn btn-outline btn-sm" onclick="editOrder()">✏️ Изменить адрес</button> ' : ''}
+                        ${canCancel ? '<button class="btn btn-danger btn-sm" onclick="cancelOrder()">Отменить</button>' : ''}
+                        ${!canEdit && !canCancel ? '<span style="color:var(--gray-400);">Изменение невозможно</span>' : ''}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top:16px; padding:12px; background:var(--green-light); border-radius:8px;">
+            <strong>📱 Уведомления:</strong> SMS о передаче в доставку отправлено 29.07.2026 в 09:15.
+        </div>
+    `;
+}
+
+function editOrder() {
+    const newAddr = prompt('Введите новый адрес доставки (город, улица, дом, кв):', 'Новосибирск, Ленина, 23, 5');
+    if (newAddr) {
+        showToast('Адрес доставки изменён.', 'success');
+        renderLk('orders');
+    }
+}
+
+function cancelOrder() {
+    if (confirm('Вы уверены, что хотите отменить заказ?')) {
+        orderData.status = 'ОТМЕНЁН';
+        showToast('Заказ отменён. Средства будут возвращены.', 'info');
+        renderLk('orders');
+    }
+}
+
+function renderLkProfile(content) {
+    content.innerHTML = `
+        <h3>Профиль</h3>
+        <div class="form-group"><label>ФИО</label><input value="${checkoutData.name}"></div>
+        <div class="form-group"><label>Телефон</label><input value="${checkoutData.phone}"> <span style="color:#198754;">✅ Подтверждён</span></div>
+        <div class="form-group"><label>Email</label><input value="ivanov@mail.ru"> <span style="color:#198754;">✅ Подтверждён</span></div>
+        <h4 style="margin-top:16px;">Сохранённые адреса</h4>
+        <div style="padding:10px;background:var(--gray-100);border-radius:8px;margin-bottom:8px;">
+            🏠 г. Новосибирск, ул. Ленина, д. 23, кв. 5 <span style="color:var(--green);">(основной)</span>
+        </div>
+        <button class="btn btn-outline btn-sm">+ Добавить адрес</button>
+    `;
+}
+
+function renderLkBonus(content) {
+    content.innerHTML = `
+        <h3>Бонусная программа</h3>
+        <div style="font-size:2rem;font-weight:700;color:var(--green-dark);">${orderData.customer.bonusBalance} баллов</div>
+        <p style="color:var(--gray-500);">1 балл = 1 ₽</p>
+        <h4 style="margin-top:16px;">История начислений</h4>
+        <div style="padding:10px;background:var(--gray-100);border-radius:8px;">
+            +855 баллов — заказ ORD-20260728-1147 (28.07.2026)
+        </div>
+    `;
+}
+
+// ==================== ADMIN ====================
+function renderAdmin() {
+    const container = document.getElementById('adminOrders');
+    const statusLabels = {
+        'НОВЫЙ': 'Новый',
+        'ПОДТВЕРЖДЁН': 'Подтверждён',
+        'СОБРАН': 'Собран',
+        'ДОСТАВЛЯЕТСЯ': 'Доставляется',
+        'ВЫПОЛНЕН': 'Выполнен',
+        'ОТМЕНЁН': 'Отменён'
+    };
+    const slaOverdue = orderData.status === 'НОВЫЙ'; // Simulate SLA overdue
+    container.innerHTML = `
+        <table class="admin-table">
+            <thead>
+                <tr><th>Номер заказа</th><th>Клиент</th><th>Сумма</th><th>Статус</th><th>Оплата</th><th>Действия</th></tr>
+            </thead>
+            <tbody>
+                <tr class="${slaOverdue ? 'sla-danger' : ''}">
+                    <td>${orderData.orderNumber}</td>
+                    <td>${checkoutData.name}</td>
+                    <td>${orderData.total.toLocaleString('ru-RU')} ₽</td>
+                    <td><span class="status-badge status-delivery">${statusLabels[orderData.status]}</span></td>
+                    <td>${orderData.paymentStatus === 'ОПЛАЧЕНО' ? '✅ Оплачено' : 'Ожидает'}</td>
+                    <td>
+                        ${slaOverdue ? '<button class="btn btn-outline btn-sm" onclick="adminProlong()">Продлить SLA</button> ' : ''}
+                        <button class="btn btn-danger btn-sm" onclick="adminCancel()">Отменить</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        ${slaOverdue ? '<div style="margin-top:8px;color:var(--red);">⚠️ Внимание: заказ просрочен по SLA.</div>' : ''}
+    `;
+}
+
+function adminProlong() {
+    showToast('SLA продлён на 1 день.', 'success');
+    renderAdmin();
+}
+
+function adminCancel() {
+    if (confirm('Отменить заказ? Средства будут возвращены клиенту.')) {
+        orderData.status = 'ОТМЕНЁН';
+        orderData.paymentStatus = 'ВОЗВРАЩЕНО';
+        showToast('Заказ отменён. Инициирован возврат средств.', 'info');
+        renderAdmin();
+    }
+}
+
+// ==================== INIT ====================
+function init() {
+    renderCatalog();
+    updateCartCount();
+    document.getElementById('lkLabel').textContent = 'Иванов И.П.';
+}
+
+init();
+</script>
+
+</body>
+</html>
