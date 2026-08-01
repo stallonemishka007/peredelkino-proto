@@ -734,6 +734,41 @@
             background: var(--red-light);
             color: #991b1b;
         }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .modal h3 {
+            margin-bottom: 16px;
+        }
+        .modal p {
+            margin-bottom: 8px;
+        }
+        .modal .btn {
+            margin-top: 16px;
+        }
     </style>
 </head>
 <body>
@@ -828,6 +863,18 @@
     </div>
 
 </main>
+
+<!-- Modal window for courier contact -->
+<div class="modal-overlay" id="courierModal">
+    <div class="modal">
+        <h3>📞 Связь с курьером</h3>
+        <p><strong>Курьер:</strong> Алексей Смирнов</p>
+        <p><strong>Телефон:</strong> <a href="tel:+79161234567">+7 (916) 123-45-67</a></p>
+        <p><strong>Чат:</strong> <a href="#" onclick="alert('Чат с курьером откроется в новом окне (имитация)'); return false;">Написать в WhatsApp</a></p>
+        <p style="font-size:0.8rem; color: var(--gray-500);">Время доставки: 30.07.2026, 10:00–14:00</p>
+        <button class="btn btn-primary" onclick="document.getElementById('courierModal').classList.remove('active')">Закрыть</button>
+    </div>
+</div>
 
 <!-- Toast container -->
 <div id="toastContainer"></div>
@@ -1282,6 +1329,8 @@ function renderLkOrders(content) {
     };
     const canEdit = orderData.status === 'ПОДТВЕРЖДЁН' || orderData.status === 'НОВЫЙ';
     const canCancel = orderData.status === 'ПОДТВЕРЖДЁН' || orderData.status === 'НОВЫЙ';
+    const isDelivery = orderData.status === 'ДОСТАВЛЯЕТСЯ';
+
     content.innerHTML = `
         <h3>Мои заказы</h3>
         <div class="order-list">
@@ -1296,8 +1345,9 @@ function renderLkOrders(content) {
                     <span class="status-badge ${statusClass[orderData.status]}">${statusLabels[orderData.status]}</span>
                     <div style="margin-top:8px;">
                         ${canEdit ? '<button class="btn btn-outline btn-sm" onclick="editOrder()">✏️ Изменить адрес</button> ' : ''}
-                        ${canCancel ? '<button class="btn btn-danger btn-sm" onclick="cancelOrder()">Отменить</button>' : ''}
-                        ${!canEdit && !canCancel ? '<span style="color:var(--gray-400);">Изменение невозможно</span>' : ''}
+                        ${canCancel ? '<button class="btn btn-danger btn-sm" onclick="cancelOrder()">Отменить</button> ' : ''}
+                        ${isDelivery ? '<button class="btn btn-primary btn-sm" onclick="openCourierContact()">📞 Связаться с курьером</button>' : ''}
+                        ${!canEdit && !canCancel && !isDelivery ? '<span style="color:var(--gray-400);">Изменение невозможно</span>' : ''}
                     </div>
                 </div>
             </div>
@@ -1306,6 +1356,10 @@ function renderLkOrders(content) {
             <strong>📱 Уведомления:</strong> SMS о передаче в доставку отправлено 29.07.2026 в 09:15.
         </div>
     `;
+}
+
+function openCourierContact() {
+    document.getElementById('courierModal').classList.add('active');
 }
 
 function editOrder() {
